@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rifa Corporativa | Alianza Capital</title>
+  <style>
+    :root {
+      --navy: #0A2540;
+      --blue-dark: #1E3A8A;
+      --blue: #1D4ED8;
+      --blue-bright: #2563EB;
+      --blue-soft: #EFF6FF;
+      --blue-border: #BFDBFE;
+      --white: #FFFFFF;
+      --bg: #F8FAFC;
+      --text: #0F172A;
+      --muted: #475569;
+      --taken-bg: #DBEAFE;
+      --taken-text: #1E40AF;
+      --success: #0F766E;
+      --danger: #B91C1C;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+      color: var(--white);
+      padding: 2rem 1.25rem;
+      box-shadow: 0 4px 16px rgba(10, 37, 64, 0.15);
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 0.5rem;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.5rem;
+    }
+
+    h1 { font-size: clamp(1.6rem, 3.5vw, 2.3rem); font-weight: 800; }
+    .subtitle { color: #DBEAFE; margin-top: 0.3rem; font-size: 0.98rem; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+    }
+
+    .stat-num { font-size: 1.5rem; font-weight: 800; }
+    .stat-label { font-size: 0.82rem; color: #DBEAFE; }
+
+    main {
+      max-width: 1060px;
+      margin: 1.75rem auto 3rem;
+      padding: 0 1.25rem;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      main { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--blue-border);
+      border-radius: 16px;
+      padding: 1.35rem;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      color: var(--navy);
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-top: 0.85rem;
+      margin-bottom: 0.3rem;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: var(--white);
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--blue-bright);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .btn {
+      width: 100%;
+      margin-top: 1rem;
+      padding: 0.75rem 1rem;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.99); }
+
+    .btn-primary {
+      background: var(--blue);
+      color: var(--white);
+    }
+    .btn-primary:hover { background: var(--blue-dark); }
+
+    .btn-secondary {
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      border: 1px solid var(--blue-border);
+      margin-top: 0.5rem;
+    }
+    .btn-secondary:hover { background: #DBEAFE; }
+
+    .btn-danger {
+      background: #FEF2F2;
+      color: var(--danger);
+      border: 1px solid #FECACA;
+      margin-top: 0.5rem;
+    }
+
+    .msg {
+      margin-top: 0.85rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      display: none;
+    }
+    .msg.show { display: block; }
+    .msg.ok {
+      background: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      color: #166534;
+    }
+    .msg.err {
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      color: var(--danger);
+    }
+
+    .ticket-box {
+      margin-top: 0.85rem;
+      background: var(--blue-soft);
+      border: 1px dashed var(--blue-bright);
+      border-radius: 12px;
+      padding: 0.9rem;
+      text-align: center;
+      display: none;
+    }
+    .ticket-box.show { display: block; }
+    .ticket-number {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--blue);
+    }
+
+    .legend {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 0.9rem;
+    }
+    .dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+      vertical-align: -2px;
+      margin-right: 0.3rem;
+    }
+    .dot-free { background: var(--white); border: 1.5px solid var(--blue-border); }
+    .dot-taken { background: var(--taken-bg); border: 1.5px solid var(--blue-bright); }
+
+    .grid-100 {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 0.45rem;
+    }
+
+    @media (max-width: 560px) {
+      .grid-100 { grid-template-columns: repeat(5, 1fr); }
+    }
+
+    .ticket {
+      padding: 0.55rem 0.25rem;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border: 1.5px solid var(--blue-border);
+      background: var(--white);
+      color: var(--navy);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .ticket:hover {
+      border-color: var(--blue-bright);
+      background: var(--blue-soft);
+    }
+
+    .ticket.taken {
+      background: var(--taken-bg);
+      color: var(--taken-text);
+      border-color: #93C5FD;
+    }
+
+    .ticket.winner {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.35);
+    }
+
+    .admin-section {
+      margin-top: 1.5rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid #E2E8F0;
+    }
+
+    .note {
+      margin-top: 1rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: #F1F5F9;
+      padding: 0.7rem 0.85rem;
+      border-radius: 10px;
+    }
+
+    .raffle-banner {
+      margin-top: 0.85rem;
+      padding: 0.8rem;
+      border-radius: 10px;
+      background: var(--navy);
+      color: var(--white);
+      text-align: center;
+      display: none;
+    }
+    .raffle-banner.show { display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <span class="brand-badge">ALIANZA CAPITAL • RIFA INTERNA</span>
+          <h1>Rifa Corporativa — 100 Boletos</h1>
+          <p class="subtitle">Registra tu nombre y número para recibir tu boleto oficial en azul y blanco.</p>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-num" id="statAvailable">100</div>
+          <div class="stat-label">Boletos disponibles</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="statTaken">0</div>
+          <div class="stat-label">Boletos asignados</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">100</div>
+          <div class="stat-label">Total de boletos</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Participar en la rifa</h2>
+      <form id="raffleForm">
+        <label for="empName">Nombre completo</label>
+        <input id="empName" type="text" placeholder="Ej. Valeria Mendoza" required />
+
+        <label for="empNumber">Número (empleado o contacto)</label>
+        <input id="empNumber" type="text" placeholder="Ej. 1048 o 2221234567" required />
+
+        <div id="manualPickerWrap" style="display:none;">
+          <label for="manualTicket">Elegir boleto disponible</label>
+          <select id="manualTicket"></select>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="assignBtn">
+          Asignar mi boleto
+        </button>
+      </form>
+
+      <div id="statusMsg" class="msg"></div>
+
+      <div id="ticketReceipt" class="ticket-box">
+        <div>Boleto asignado</div>
+        <div class="ticket-number" id="assignedNum">#00</div>
+        <div id="assignedDetails" style="font-size:0.88rem; color:var(--navy); margin-top:0.25rem;"></div>
+        <button type="button" class="btn btn-secondary" id="copyBtn">Copiar comprobante</button>
+      </div>
+
+      <div class="admin-section">
+        <h2>Panel de organizador</h2>
+        <label for="adminPin">PIN de organizador (por defecto: 2026)</label>
+        <input id="adminPin" type="password" placeholder="Ingresa PIN" />
+
+        <button type="button" class="btn btn-secondary" id="toggleManualBtn">
+          Activar/Desactivar elección manual
+        </button>
+        <button type="button" class="btn btn-secondary" id="drawWinnerBtn">
+          Realizar sorteo animado
+        </button>
+        <button type="button" class="btn btn-secondary" id="exportCsvBtn">
+          Exportar asignaciones (CSV)
+        </button>
+        <button type="button" class="btn btn-danger" id="resetBtn">
+          Reiniciar todos los boletos
+        </button>
+
+        <div id="raffleBanner" class="raffle-banner"></div>
+      </div>
+
+      <div class="note">
+        <strong>Aviso de guardado:</strong> Esta versión guarda los registros en <code>localStorage</code> del navegador actual. Para compartir el mismo estado en tiempo real entre todos los dispositivos de Alianza Capital, conviene conectar una base de datos compartida (como Firebase).
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Tablero de boletos (#01 – #100)</h2>
+      <div class="legend">
+        <span><i class="dot dot-free"></i>Libre</span>
+        <span><i class="dot dot-taken"></i>Asignado (toca para ver detalle)</span>
+      </div>
+      <div class="grid-100" id="ticketsGrid"></div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "alianza_capital_raffle_v1";
+    const TOTAL_TICKETS = 100;
+    const DEFAULT_PIN = "2026";
+
+    let state = loadState();
+    let winnerTicket = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            assignments: parsed.assignments || {},
+            allowManual: Boolean(parsed.allowManual)
+          };
+        }
+      } catch (e) {}
+      return { assignments: {}, allowManual: false };
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function fmtTicket(n) {
+      return "#" + String(n).padStart(2, "0");
+    }
+
+    function getAvailableTickets() {
+      const free = [];
+      for (let i = 1; i <= TOTAL_TICKETS; i++) {
+        if (!state.assignments[i]) free.push(i);
+      }
+      return free;
+    }
+
+    function showMessage(text, type = "ok") {
+      const el = document.getElementById("statusMsg");
+      el.textContent = text;
+      el.className = `msg show ${type}`;
+    }
+
+    function renderManualSelect() {
+      const wrap = document.getElementById("manualPickerWrap");
+      const sel = document.getElementById("manualTicket");
+      wrap.style.display = state.allowManual ? "block" : "none";
+      if (!state.allowManual) return;
+
+      const free = getAvailableTickets();
+      sel.innerHTML = free
+        .map((n) => `<option value="${n}">${fmtTicket(n)}</option>`)
+        .join("");
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("ticketsGrid");
+      grid.innerHTML = "";
+
+      for (let i = 1; i <= TOTAL_TICKETS; i++) {
+        const div = document.createElement("button");
+        div.type = "button";
+        div.className = "ticket";
+        div.textContent = String(i).padStart(2, "0");
+
+        const assigned = state.assignments[i];
+        if (assigned) {
+          div.classList.add("taken");
+          div.title = `${fmtTicket(i)} — ${assigned.name} (${assigned.number})`;
+        } else {
+          div.title = `${fmtTicket(i)} — Disponible`;
+        }
+
+        if (winnerTicket === i) {
+          div.classList.add("winner");
+        }
+
+        div.addEventListener("click", () => {
+          if (assigned) {
+            showMessage(
+              `Boleto ${fmtTicket(i)} asignado a ${assigned.name} (Número: ${assigned.number}).`,
+              "ok"
+            );
+          } else {
+            showMessage(`El boleto ${fmtTicket(i)} está disponible.`, "ok");
+            if (state.allowManual) {
+              document.getElementById("manualTicket").value = String(i);
+            }
+          }
+        });
+
+        grid.appendChild(div);
+      }
+    }
+
+    function renderStats() {
+      const takenCount = Object.keys(state.assignments).length;
+      document.getElementById("statTaken").textContent = takenCount;
+      document.getElementById("statAvailable").textContent = TOTAL_TICKETS - takenCount;
+    }
+
+    function renderAll() {
+      renderStats();
+      renderManualSelect();
+      renderGrid();
+    }
+
+    document.getElementById("raffleForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("empName").value.trim();
+      const number = document.getElementById("empNumber").value.trim();
+
+      if (!name || !number) {
+        showMessage("Completa tu nombre y número para participar.", "err");
+        return;
+      }
+
+      const duplicate = Object.entries(state.assignments).find(
+        ([, info]) =>
+          info.name.toLowerCase() === name.toLowerCase() &&
+          info.number.toLowerCase() === number.toLowerCase()
+      );
+
+      if (duplicate) {
+        showMessage(
+          `Ya tienes asignado el boleto ${fmtTicket(duplicate[0])} con ese nombre y número.`,
+          "err"
+        );
+        return;
+      }
+
+      const free = getAvailableTickets();
+      if (free.length === 0) {
+        showMessage("Todos los 100 boletos ya fueron asignados.", "err");
+        return;
+      }
+
+      let chosen;
+      if (state.allowManual) {
+        chosen = Number(document.getElementById("manualTicket").value);
+        if (!chosen || state.assignments[chosen]) {
+          showMessage("Selecciona un boleto disponible.", "err");
+          return;
+        }
+      } else {
+        chosen = free[Math.floor(Math.random() * free.length)];
+      }
+
+      state.assignments[chosen] = {
+        name,
+        number,
+        assignedAt: new Date().toISOString()
+      };
+      saveState();
+      renderAll();
+
+      const receiptText = `${name} (#${number})`;
+      document.getElementById("assignedNum").textContent = fmtTicket(chosen);
+      document.getElementById("assignedDetails").textContent = receiptText;
+      document.getElementById("ticketReceipt").classList.add("show");
+      showMessage(`¡Listo! Se asignó el boleto ${fmtTicket(chosen)} a ${name}.`, "ok");
+      e.target.reset();
+      renderManualSelect();
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", () => {
+      const num = document.getElementById("assignedNum").textContent;
+      const det = document.getElementById("assignedDetails").textContent;
+      const text = `Alianza Capital — Rifa: Boleto ${num} para ${det}`;
+      navigator.clipboard?.writeText(text);
+      showMessage("Comprobante copiado al portapapeles.", "ok");
+    });
+
+    function checkPin() {
+      const pin = document.getElementById("adminPin").value.trim();
+      if (pin !== DEFAULT_PIN) {
+        showMessage("PIN de organizador incorrecto (por defecto: 2026).", "err");
+        return false;
+      }
+      return true;
+    }
+
+    document.getElementById("toggleManualBtn").addEventListener("click", () => {
+      if (!checkPin()) return;
+      state.allowManual = !state.allowManual;
+      saveState();
+      renderManualSelect();
+      showMessage(
+        state.allowManual
+          ? "Elección manual activada para los participantes."
+          : "Asignación automática aleatoria activada.",
+        "ok"
+      );
+    });
+
+    document.getElementById("drawWinnerBtn").addEventListener("click", () => {
+      if (!checkPin()) return;
+      const takenKeys = Object.keys(state.assignments).map(Number);
+      if (takenKeys.length === 0) {
+        showMessage("Aún no hay boletos asignados para realizar el sorteo.", "err");
+        return;
+      }
+
+      const banner = document.getElementById("raffleBanner");
+      banner.classList.add("show");
+      let ticks = 0;
+      const interval = setInterval(() => {
+        winnerTicket = takenKeys
